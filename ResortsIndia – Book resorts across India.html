@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ResortsIndia – Book resorts across India</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f5f0;--card:#fff;--tx:#1d2b24;--mu:#66726b;--ac:#1f6f50;--bd:#e2ded3;--ok:#1f6f50;--wa:#b7791f;--no:#b83232}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1b241f;--tx:#e8efe9;--mu:#9aa89f;--ac:#4cc08c;--bd:#2c3932;--ok:#4cc08c;--wa:#e0a84a;--no:#ef7a7a}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1b241f;--tx:#e8efe9;--mu:#9aa89f;--ac:#4cc08c;--bd:#2c3932;--ok:#4cc08c;--wa:#e0a84a;--no:#ef7a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bd);background:var(--card);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+h1{font-size:19px;margin:0}h1 span{color:var(--ac)}
+nav button{background:none;border:0;color:var(--mu);font:inherit;padding:6px 12px;cursor:pointer;border-radius:8px}
+nav button.on{background:var(--ac);color:#fff}
+main{max-width:980px;margin:0 auto;padding:18px}
+.hero{padding:20px 0 6px}.hero h2{font-size:26px;margin:0 0 4px}.hero p{color:var(--mu);margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+select,input,textarea{font:inherit;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);width:100%}
+.filters{align-items:flex-end}.filters select,.filters input{width:auto}.fl{font-size:12px;color:var(--mu);display:flex;flex-direction:column;gap:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.pic{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.cb{padding:12px 14px}.cb h3{margin:0 0 2px;font-size:17px}.mu{color:var(--mu);font-size:14px}
+.pr{font-weight:600;margin:8px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:9px;padding:9px 14px;font:inherit;cursor:pointer}
+.btn.s{padding:5px 10px;font-size:13px}.btn.o{background:none;color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--no)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.show{display:flex}.box{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.box label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.tot{margin:12px 0;font-weight:600}
+.msg{padding:12px;border-radius:10px;background:var(--card);border:1px solid var(--ok);margin:12px 0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--mu);font-weight:500}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid currentColor}
+.new{color:var(--wa)}.confirmed{color:var(--ok)}.rejected{color:var(--no)}
+.stats{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.stats div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 16px}.stats b{font-size:22px;display:block}
+.hide{display:none}
+.wow{position:relative;overflow:hidden;border-radius:20px;padding:44px 22px 96px;margin-bottom:14px;color:#fff;text-align:center;background:linear-gradient(180deg,#ff8f5a 0%,#ffc86b 38%,#6fcfc0 78%,#1f6f50 100%)}
+.wow h2{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:0 0 10px;text-shadow:0 2px 14px rgba(0,0,0,.25);position:relative}
+.wow p{margin:0 auto 18px;max-width:520px;font-size:17px;text-shadow:0 1px 8px rgba(0,0,0,.25);position:relative}
+.wow .btn{background:#fff;color:#1f6f50;font-weight:600;padding:12px 26px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.2);position:relative}
+.sun{position:absolute;top:-60px;right:8%;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffd36b 60%,rgba(255,211,107,0) 72%);animation:pulse 5s ease-in-out infinite}
+.f1,.f2,.f3{position:absolute;font-size:34px;animation:flo 6s ease-in-out infinite}.f1{left:7%;top:28%}.f2{right:12%;top:55%;animation-delay:-2s}.f3{left:20%;bottom:34%;animation-delay:-4s}
+.mt{position:absolute;left:0;bottom:-1px;width:100%;height:90px}
+.hs{display:flex;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;position:relative}.hs b{display:block;font-size:26px}.hs span{font-size:13px;opacity:.95}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.85}}@keyframes flo{50%{transform:translateY(-14px) rotate(6deg)}}
+.offer{background:linear-gradient(90deg,var(--ac),#2a9d8f);color:#fff;padding:10px 14px;border-radius:12px;text-align:center;font-size:14px}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.pic{height:150px;position:relative;overflow:hidden}.em{font-size:58px;transition:transform .4s}.card:hover .em{transform:scale(1.25) rotate(-6deg)}
+.bdg,.bdg2{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}.bdg2{left:auto;right:50px;background:#c9962b}
+.hrt{position:absolute;top:6px;right:8px;background:rgba(255,255,255,.9);border:0;border-radius:50%;width:32px;height:32px;font-size:18px;color:#d6336c;cursor:pointer}
+.am{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}.am span{font-size:12px;background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:2px 8px}
+.sec{margin:36px 0 12px;font-size:22px}
+.why,.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.why div,.rev div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}.why i{font-size:30px;font-style:normal;display:block;margin-bottom:6px}.why p,.rev p{margin:4px 0 0}.rev p{font-style:italic}.stars{color:#e0a020}
+.ft{text-align:center;color:var(--mu);font-size:13px;margin:34px 0 10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<header><h1>Resorts<span>India</span></h1>
+<nav><button id="tc" class="on">Book a resort</button><button id="to" class="hide">Owner dashboard</button></nav></header>
+<main>
+<section id="cust">
+<div class="wow"><div class="sun"></div><span class="f1">🌴</span><span class="f2">☁️</span><span class="f3">🦜</span>
+<h2>Wake up somewhere unforgettable</h2><p>Beaches, hills, forests and palaces across India. Pick your dates and book directly with the resort.</p>
+<button class="btn" id="cta">Explore resorts ↓</button>
+<div class="hs"><div><b data-n="6">0</b><span>Resorts</span></div><div><b data-n="6">0</b><span>States</span></div><div><b data-n="100" data-s="%">0</b><span>Direct booking</span></div></div>
+<svg class="mt" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 200V120L120 60 220 130 340 40 480 140 600 70 720 130 800 90V200Z" fill="rgba(255,255,255,.2)"/><path d="M0 200V150L150 100 280 160 420 90 560 165 700 110 800 150V200Z" fill="var(--bg)"/></svg></div>
+<div class="offer">✨ Book direct: no middlemen, and the owner confirms your stay personally.</div>
+<div class="filters"><select id="fs"><option value="">All states</option></select>
+<select id="fp"><option value="">Any budget</option><option value="5000">Up to ₹5,000</option><option value="9000">Up to ₹9,000</option><option value="99999">₹9,000+</option></select>
+<label class="fl">Check-in<input type="date" id="fi"></label><label class="fl">Check-out<input type="date" id="fo"></label><label class="fl">Arrival time<input type="time" id="ft" value="14:00"></label><button class="btn o" id="fc">Clear</button></div>
+<div id="list" class="grid"></div>
+<h2 class="sec rv">Why guests love ResortsIndia</h2>
+<div class="why rv"><div><i>🔒</i><b>Book direct</b><p class="mu">Your request goes straight to the resort owner.</p></div><div><i>⚡</i><b>Instant alerts</b><p class="mu">Owners see every booking live on their dashboard.</p></div><div><i>📅</i><b>Real availability</b><p class="mu">Search by dates and see rooms actually free.</p></div><div><i>🇮🇳</i><b>All of India</b><p class="mu">Hills, beaches, forests and palaces in one place.</p></div></div>
+<h2 class="sec rv">Guest stories <span class="mu" style="font-size:13px">(sample reviews)</span></h2>
+<div class="rev rv"><div><span class="stars">★★★★★</span><p>“Woke up to mist over the coffee estate. Booking took one minute.”</p><b>Ananya, Bengaluru</b></div><div><span class="stars">★★★★★</span><p>“The owner called to confirm in minutes. Best family trip yet.”</p><b>Rohit, Hyderabad</b></div><div><span class="stars">★★★★☆</span><p>“Loved seeing free rooms for my exact dates before booking.”</p><b>Meera, Chennai</b></div></div>
+<div class="ft">© ResortsIndia · demo prototype with sample ratings</div>
+</section>
+<section id="own" class="hide">
+<h2>Owner dashboard</h2>
+<div class="stats"><div><b id="s1">0</b>New</div><div><b id="s2">0</b>Confirmed</div><div><b id="s3">0</b>Total</div></div>
+<div class="tw"><table><thead><tr><th>Received</th><th>Resort</th><th>Guest</th><th>Dates</th><th>Guests</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" class="mu">No bookings yet. New bookings appear here live.</p>
+</section>
+</main>
+<div class="modal" id="m"><div class="box" id="mb"></div></div>
+<script>
+const R=[
+{id:"coorg-mist",n:"Mist Valley Resort",c:"Coorg",s:"Karnataka",p:4800,e:"☕",g:"#cfe8d5"},
+{id:"goa-palm",n:"Palm Shore Beach Resort",c:"Candolim",s:"Goa",p:7500,e:"🏖️",g:"#cde5f2"},
+{id:"munnar-tea",n:"Tea Hills Retreat",c:"Munnar",s:"Kerala",p:6200,e:"🌿",g:"#d9ecc8"},
+{id:"rishi-ganga",n:"Ganga View Camp & Resort",c:"Rishikesh",s:"Uttarakhand",p:3900,e:"🏔️",g:"#e6dcf0"},
+{id:"jaipur-haveli",n:"Royal Haveli Resort",c:"Jaipur",s:"Rajasthan",p:11000,e:"🏰",g:"#f2dfc4"},
+{id:"ooty-pine",n:"Pine Crest Resort",c:"Ooty",s:"Tamil Nadu",p:5400,e:"🌲",g:"#d4e8e0"}];
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db=null,isOwner=false,unsub=null;
+[...new Set(R.map(r=>r.s))].forEach(s=>$("fs").add(new Option(s,s)));
+let B=[];const left=(r,a,b)=>(r.t||5)-B.filter(x=>x.resortId===r.id&&x.status!=="rejected"&&x.checkIn<b&&x.checkOut>a).reduce((s,x)=>s+x.rooms,0);
+function draw(){
+ const s=$("fs").value,p=+$("fp").value;
+ const fi=$("fi").value,fo=$("fo").value;const L=R.filter(r=>(!s||r.s===s)&&(!p||(p===99999?r.p>9000:r.p<=p))&&(!(fi&&fo)||(fo>fi&&left(r,fi,fo)>0)));
+ $("list").innerHTML=L.map(r=>`<div class="card"><div class="pic" style="background:linear-gradient(160deg,${r.g},color-mix(in srgb,${r.g} 55%,#1f6f50))"><span class="em">${r.e}</span><span class="bdg">★ ${(4.3+(r.p%7)/10).toFixed(1)}</span>${r.p>9000?'<span class="bdg2">Luxury</span>':''}<button class="hrt" data-h="${r.id}">${F.has(r.id)?'♥':'♡'}</button></div><div class="cb"><h3>${esc(r.n)}</h3><div class="mu">${esc(r.c)}, ${esc(r.s)}</div><div class="am"><span>🏊 Pool</span><span>🍽️ Meals</span><span>📶 WiFi</span>${r.p>9000?"<span>💆 Spa</span>":""}</div><div class="pr">${inr(r.p)} <span class="mu">/ night</span></div>${fi&&fo?`<div class="mu" style="margin-bottom:8px">${left(r,fi,fo)} room(s) free on your dates</div>`:""}<button class="btn" data-id="${r.id}">Book now</button></div></div>`).join("")||'<p class="mu">No resorts match.</p>';
+}
+["fs","fp","fi","fo","ft"].forEach(i=>$(i).onchange=draw);$("fc").onclick=()=>{["fs","fp","fi","fo"].forEach(i=>$(i).value="");$("ft").value="14:00";draw()};
+const F=new Set();$("list").onclick=e=>{const h=e.target.closest("[data-h]");if(h){const k=h.dataset.h;F.has(k)?F.delete(k):F.add(k);h.textContent=F.has(k)?"♥":"♡";return}const b=e.target.closest("[data-id]");if(b)openBook(R.find(r=>r.id===b.dataset.id))};
+function nights(a,b){return a&&b?Math.round((new Date(b)-new Date(a))/864e5):0}
+function openBook(r){
+ const t=new Date().toISOString().slice(0,10);
+ $("mb").innerHTML=`<h3 style="margin:0">${esc(r.n)}</h3><div class="mu">${esc(r.c)}, ${esc(r.s)} · ${inr(r.p)}/night</div>
+ <div class="row"><div><label>Check-in</label><input type="date" id="ci" min="${t}" value="${$("fi").value}"></div><div><label>Check-out</label><input type="date" id="co" min="${t}" value="${$("fo").value}"></div></div>
+ <div class="row"><div><label>Guests</label><input type="number" id="gu" min="1" max="12" value="2"></div><div><label>Rooms</label><input type="number" id="rm" min="1" max="6" value="1"></div></div>
+ <label>Arrival time</label><input type="time" id="at" value="${$("ft").value||"14:00"}"><label>Your name</label><input id="nm"><label>Phone</label><input id="ph" type="tel"><label>Special request (optional)</label><textarea id="nt" rows="2"></textarea>
+ <div class="tot" id="tt"></div><div id="er" class="mu" style="color:var(--no)"></div>
+ <div class="row"><button class="btn o" id="cx">Cancel</button><button class="btn" id="go">Confirm booking</button></div>`;
+ $("m").classList.add("show");
+ const upd=()=>{const n=nights($("ci").value,$("co").value);$("tt").textContent=n>0?`${n} night${n>1?"s":""} × ${$("rm").value||1} room(s) = ${inr(n*r.p*(+$("rm").value||1))}`:""};
+ ["ci","co","rm"].forEach(i=>$(i).oninput=upd);
+ $("cx").onclick=()=>$("m").classList.remove("show");upd();
+ $("go").onclick=async()=>{
+  const n=nights($("ci").value,$("co").value),nm=$("nm").value.trim(),ph=$("ph").value.trim();
+  if(n<1)return $("er").textContent="Choose valid check-in and check-out dates.";
+  if(!nm||ph.length<8)return $("er").textContent="Enter your name and a valid phone number.";
+  if(!db)return $("er").textContent="Booking service unavailable. Please sign in and try again.";
+  const rooms=+$("rm").value||1;const fr=left(r,$("ci").value,$("co").value);if(fr<rooms)return $("er").textContent="Only "+Math.max(0,fr)+" room(s) free for these dates.";
+  try{
+   await db.collection("bookings").doc().set({resortId:r.id,resort:r.n,place:r.c+", "+r.s,checkIn:$("ci").value,checkOut:$("co").value,arrival:$("at").value,nights:n,guests:+$("gu").value||1,rooms,amount:n*r.p*rooms,name:nm,phone:ph,note:$("nt").value.trim(),status:"new",createdAt:Date.now()});
+   $("mb").innerHTML=`<div class="msg"><b>Booking request sent!</b><br>${esc(r.n)}<br>${esc($("ci").value)} → ${esc($("co").value)} (${n} night${n>1?"s":""}).<br>The owner will confirm shortly on ${esc(ph)}.</div><button class="btn" id="dn">Done</button>`;
+   $("dn").onclick=()=>$("m").classList.remove("show");
+  }catch(e){$("er").textContent="Could not send booking: "+(e.message||"try again.")}
+ };
+}
+const fd=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+function watch(){
+ if(!db||!isOwner||unsub)return;
+ unsub=db.collection("bookings").orderBy("createdAt","desc").onSnapshot(sn=>{
+  const D=sn.docs.map(d=>({id:d.id,...d.data()}));
+  $("s1").textContent=D.filter(x=>x.status==="new").length;
+  $("s2").textContent=D.filter(x=>x.status==="confirmed").length;
+  $("s3").textContent=D.length;$("empty").classList.toggle("hide",D.length>0);
+  $("rows").innerHTML=D.map(x=>`<tr><td>${new Date(x.createdAt).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(x.resort)}<div class="mu">${esc(x.place)}</div></td><td>${esc(x.name)}<div class="mu">${esc(x.phone)}</div>${x.note?`<div class="mu">“${esc(x.note)}”</div>`:""}</td><td>${fd(x.checkIn)} → ${fd(x.checkOut)}<div class="mu">${x.nights} night(s)${x.arrival?" · arrives "+esc(x.arrival):""}</div></td><td>${x.guests} / ${x.rooms} rm</td><td>${inr(x.amount)}</td><td><span class="tag ${esc(x.status)}">${esc(x.status)}</span></td><td>${x.status==="new"?`<button class="btn s" data-a="confirmed" data-i="${esc(x.id)}">Confirm</button> <button class="btn s r" data-a="rejected" data-i="${esc(x.id)}">Reject</button>`:""}</td></tr>`).join("");
+ },()=>{});
+}
+$("rows").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;try{await db.collection("bookings").doc(b.dataset.i).update({status:b.dataset.a})}catch(_){}};
+function tab(o){$("cust").classList.toggle("hide",o);$("own").classList.toggle("hide",!o);$("tc").classList.toggle("on",!o);$("to").classList.toggle("on",o)}
+$("tc").onclick=()=>tab(false);
+document.querySelectorAll("[data-n]").forEach(el=>{const t=+el.dataset.n,sf=el.dataset.s||"";let s=null;const f=ts=>{s=s||ts;const p=Math.min((ts-s)/1400,1);el.textContent=Math.round(t*p)+sf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15}):null;
+document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
+$("cta").onclick=()=>$("fs").scrollIntoView({behavior:"smooth",block:"center"});$("to").onclick=()=>{tab(true);watch()};
+draw();
+(async()=>{
+ try{const u=await claude.use("user");isOwner=(await u?.canEdit())??false;db=await claude.use("db");if(db)db.collection("bookings").onSnapshot(sn=>{B=sn.docs.map(d=>d.data());draw()},()=>{})}catch(_){}
+ if(isOwner)$("to").classList.remove("hide");
+})();
+</script></body></html>
